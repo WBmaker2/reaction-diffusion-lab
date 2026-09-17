@@ -17,7 +17,7 @@
 
 ## 구현 기록 (배포 전 다듬기)
 
-- [계획](./docs/00-predeploy-plan.md) · [A 검증](./docs/stage-a-validation.md) · [B 성능](./docs/stage-b-performance.md) · [C 접근성](./docs/stage-c-accessibility.md) · [D 배포](./docs/stage-d-release.md) · [E 리디자인](./docs/stage-e-polish.md)
+- [계획](./docs/00-predeploy-plan.md) · [A 검증](./docs/stage-a-validation.md) · [B 성능](./docs/stage-b-performance.md) · [C 접근성](./docs/stage-c-accessibility.md) · [D 배포](./docs/stage-d-release.md) · [E 리디자인](./docs/stage-e-polish.md) · [교과 검토](./docs/curriculum-review.md)
 
 ## 구조
 
