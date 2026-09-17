@@ -34,3 +34,9 @@
 
 - 가이드 §6 육안 검수(사람), 교과 검토(교사), 배포 후 공개 URL·하위 경로 확인, 저사양 기기 실측.
 - VoiceOver·TTS는 설계상 제외 유지.
+
+## 배포 (2026-09-17)
+
+GitHub: <https://github.com/WBmaker2/reaction-diffusion-lab> (공개), 첫 커밋 `bc0ca85`.
+Pages: <https://wbmaker2.github.io/reaction-diffusion-lab/> — 워크플로 `Deploy to GitHub Pages`(실행 `35215975276`, build 19s · deploy 11s). `main` 푸시마다 `npm ci` → `npm run verify` → `npm run build` → Pages 배포.
+하위 경로 실측: 문서 200, `./assets/index-*.js`·`index-*.css` 200, `./ref/ref-*.webp` 200(도감 12/12 `naturalWidth 640`), 계산 경로 “·백그라운드”(Worker 청크 로드 성공), `scrollWidth === clientWidth`.

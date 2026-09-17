@@ -3,6 +3,8 @@
 두 가상 물질의 반응·확산(Gray–Scott 교육용 모형)으로 공간 패턴이 태어나는 과정을 관찰하는 교실용 웹앱.
 설계: [공통 원칙](./00-shared-design-principles.md) · [앱 설계](./05-reaction-diffusion-lab.md) · [PRODUCT](./PRODUCT.md) · [DESIGN](./DESIGN.md)
 
+**배포:** <https://wbmaker2.github.io/reaction-diffusion-lab/> — `main`에 푸시하면 검증(타입·테스트)·빌드 후 GitHub Pages로 자동 배포됩니다([deploy-pages.yml](./.github/workflows/deploy-pages.yml)).
+
 ## 개발 순서
 
 1. `npm install` — 의존성 설치
