@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="아무도 줄무늬를 그리지 않았는데 무늬가 생기는 이유를 반응·확산 실험으로 관찰하는 교실용 랩" />
+    <meta name="theme-color" content="#f4f7f8" />
+    <meta property="og:title" content="무늬가 태어나는 실험실" />
+    <meta property="og:description" content="두 가상 물질의 반응·확산으로 공간 패턴이 태어나는 과정을 관찰하는 25분 교실 실험" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306110f'/%3E%3Cg fill='%230e7c7b'%3E%3Ccircle cx='20' cy='20' r='5'/%3E%3Ccircle cx='32' cy='20' r='5'/%3E%3Ccircle cx='44' cy='20' r='5'/%3E%3Ccircle cx='20' cy='32' r='5'/%3E%3Ccircle cx='44' cy='32' r='5'/%3E%3Ccircle cx='20' cy='44' r='5'/%3E%3Ccircle cx='32' cy='44' r='5'/%3E%3Ccircle cx='44' cy='44' r='5'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='5' fill='%237fd1ae'/%3E%3C/svg%3E" />
+    <title>무늬가 태어나는 실험실</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
+    <header class="bench-head">
+      <div class="bench-head-inner">
+        <div>
+          <h1>무늬가 태어나는 실험실</h1>
+          <p class="lede">아무도 줄무늬를 그리지 않았는데, 어떻게 무늬가 생길까?</p>
+        </div>
+        <button id="changelogBtn" type="button" class="ghost-btn">업데이트 내역</button>
+      </div>
+      <nav class="bench-nav" aria-label="실험 단계">
+        <button type="button" data-screen="predict" aria-current="page">예측</button>
+        <button type="button" data-screen="lab">실험</button>
+        <button type="button" data-screen="conditions">조건</button>
+        <button type="button" data-screen="compare">비교</button>
+        <button type="button" data-screen="records">기록</button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <p id="appNotice" class="error-line notice-line" role="alert" hidden></p>
+      <!-- 예측: 첫 화면 질문 하나 + 시작 버튼 하나 -->
+      <section id="screen-predict" class="screen" aria-labelledby="predictTitle">
+        <div class="tray predict-tray">
+          <h2 id="predictTitle">작은 얼룩 하나를 떨어뜨리면, 퍼져 사라질까요, 남을까요?</h2>
+          <p class="hint">정답을 맞히는 게 목표가 아닙니다. 먼저 예언을 남겨야 나중에 생각이 바뀐 걸 확인할 수 있습니다.</p>
+          <fieldset class="predict-choices">
+            <legend>결과 예상 (하나 선택)</legend>
+            <label><input type="radio" name="prediction" value="vanish" checked /> 퍼져서 사라진다</label>
+            <label><input type="radio" name="prediction" value="stay" /> 얼룩이 남는다</label>
+            <label><input type="radio" name="prediction" value="pattern" /> 얼룩을 넘어 무늬가 번진다</label>
+          </fieldset>
+          <label class="memo-label" for="predictMemo">예언 이유 한 줄 (선택, 짧게)</label>
+          <input id="predictMemo" type="text" maxlength="80" placeholder="예: 확산이 반응보다 빠를 것 같다" />
+          <button id="startBtn" type="button" class="primary-btn">기준 조건으로 실험 시작</button>
+          <p class="micro">기준 후보 F=0.035, k=0.065 · 128×128 · 모형시간 3000까지</p>
+        </div>
+      </section>
+
+      <!-- 실험 -->
+      <section id="screen-lab" class="screen" hidden aria-labelledby="labTitle">
+        <h2 id="labTitle">실험대</h2>
+        <p class="status-line" role="status" aria-live="polite" id="runStatus">대기 중 — 시작 버튼을 누르면 기준 실행이 만들어집니다.</p>
+        <div class="bench-grid">
+          <div class="tray map-tray">
+            <div class="tray-bar">
+              <h3>농도 지도 <span class="unit">v 농도 · 고정 범례</span></h3>
+              <div class="tray-bar-end">
+                <button id="liveBtn" type="button" class="ghost-btn" hidden>라이브 지도로</button>
+                <span id="stateBadge" class="state-badge" data-state="ready">대기</span>
+              </div>
+            </div>
+            <canvas id="patternCanvas" width="384" height="384" role="img" aria-label="반응 물질 v의 농도 지도"></canvas>
+            <div class="legend" id="fixedLegend" aria-label="농도 범례 (고정)">
+              <span class="legend-title">v 0.00</span>
+              <span class="legend-bar" aria-hidden="true"></span>
+              <span class="legend-title">1.00</span>
+              <span class="legend-note">모든 실행에 같은 색을 씁니다. 색이 달라도 같은 값입니다.</span>
+            </div>
+            <div class="measure-row">
+              <p>모형시간 <strong id="modelTime" class="tabular">0</strong></p>
+              <p>평균 <strong id="statMean" class="tabular">–</strong></p>
+              <p>분산 <strong id="statVar" class="tabular">–</strong></p>
+              <p>범위 <strong id="statRange" class="tabular">–</strong></p>
+            </div>
+            <div class="progress-row" id="progressRow" hidden>
+              <progress id="runProgress" max="100" value="0" aria-label="계산 진행률"></progress>
+              <button id="cancelBtn" type="button" class="ghost-btn">계산 취소</button>
+            </div>
+            <details class="table-fallback">
+              <summary>수치 표로 보기 (이미지 대체 수단)</summary>
+              <p class="hint">지도를 볼 수 없을 때 같은 정보를 숫자로 확인합니다. 16×16으로 줄인 v 농도입니다.</p>
+              <div class="table-wrap"><table id="numericTable" aria-label="v 농도 수치표"></table></div>
+            </details>
+          </div>
+
+          <div class="tray instrument" id="conditionPanel" tabindex="-1" aria-label="조건 패널">
+            <h3>조건 계측기</h3>
+            <div class="field">
+              <label for="fInput">공급률 F <span class="unit">0.01–0.06</span></label>
+              <div class="control-row">
+                <button type="button" data-step="f,-0.001" aria-label="F 줄이기">−</button>
+                <input id="fInput" type="number" inputmode="decimal" min="0.01" max="0.06" step="0.001" value="0.035" />
+                <button type="button" data-step="f,0.001" aria-label="F 키우기">+</button>
+              </div>
+              <input id="fRange" type="range" min="0.01" max="0.06" step="0.001" value="0.035" aria-label="F 슬라이더" />
+            </div>
+            <div class="field">
+              <label for="kInput">제거율 k <span class="unit">0.04–0.07</span></label>
+              <div class="control-row">
+                <button type="button" data-step="k,-0.001" aria-label="k 줄이기">−</button>
+                <input id="kInput" type="number" inputmode="decimal" min="0.04" max="0.07" step="0.001" value="0.065" />
+                <button type="button" data-step="k,0.001" aria-label="k 키우기">+</button>
+              </div>
+              <input id="kRange" type="range" min="0.04" max="0.07" step="0.001" value="0.065" aria-label="k 슬라이더" />
+            </div>
+            <div class="field">
+              <label for="seedInput">seed <span class="unit">0–999999 정수</span></label>
+              <div class="control-row">
+                <button type="button" data-step="seed,-1" aria-label="seed 줄이기">−</button>
+                <input id="seedInput" type="number" inputmode="numeric" min="0" max="999999" step="1" value="7" />
+                <button type="button" data-step="seed,1" aria-label="seed 키우기">+</button>
+              </div>
+              <label class="check"><input id="jitterCheck" type="checkbox" checked /> seed 기반 작은 교란 더하기</label>
+            </div>
+            <p class="fixed-note">고정값: 128×128 · Δx=1 · D<sub>u</sub>=0.16 · D<sub>v</sub>=0.08 · Δt=0.2 · 주기 경계 (P0)</p>
+            <div class="btn-row">
+              <button id="runBtn" type="button" class="pulse-btn">새 실행</button>
+              <button id="pauseBtn" type="button" disabled>일시정지</button>
+              <button id="stepBtn" type="button" disabled>한 단계</button>
+            </div>
+            <p class="hint">실행 중 값을 바꾸면 기존 실행은 보존되고 새 실행으로 시작합니다.</p>
+            <p class="error-line" id="inputError" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <div class="tray snapshots">
+          <h3>스냅샷 체이스 <span class="unit">모형시간 0 · 500 · 1000 · 2000 · 3000</span></h3>
+          <ol id="snapshotList" class="snap-list"></ol>
+        </div>
+      </section>
+
+      <!-- 비교 -->
+      <section id="screen-compare" class="screen" hidden aria-labelledby="compareTitle">
+        <h2 id="compareTitle">비교대</h2>
+        <p class="hint">같은 모형시간·해상도·경계에서만 나란히 놓습니다. 다르면 비교 주의를 붙입니다.</p>
+        <div class="compare-pick">
+          <label>왼쪽 실행 <select id="runASelect" aria-label="왼쪽 실행 선택"></select></label>
+          <label>오른쪽 실행 <select id="runBSelect" aria-label="오른쪽 실행 선택"></select></label>
+          <button id="compareBtn" type="button" class="pulse-btn">두 실행 나란히 놓기</button>
+        </div>
+        <p id="compareWarn" class="warn-line" hidden></p>
+        <div class="bench-grid compare-grid">
+          <figure class="tray"><figcaption id="capA">왼쪽</figcaption><canvas id="compareCanvasA" width="320" height="320" role="img" aria-label="왼쪽 실행 농도 지도"></canvas><p class="tabular" id="statsA">–</p></figure>
+          <figure class="tray"><figcaption id="capB">오른쪽</figcaption><canvas id="compareCanvasB" width="320" height="320" role="img" aria-label="오른쪽 실행 농도 지도"></canvas><p class="tabular" id="statsB">–</p></figure>
+        </div>
+        <div class="tray">
+          <h3>같아 보임 vs 측정됨</h3>
+          <p id="compareVerdict" role="status">아직 비교하지 않았습니다. “같아 보인다”는 눈의 말이고, 평균·분산·영역 개수가 실험의 말입니다.</p>
+        </div>
+        <div class="tray">
+          <h3>자연 무늬 참고 도감 <span class="unit">가상 참고 그림 12장</span></h3>
+          <p class="hint">계산 결과가 아니라, 닮았지만 원인이 같다고 할 수 없음을 보여주는 재료입니다. 칸을 누르면 크게 봅니다.</p>
+          <div id="refGallery" class="ref-grid"></div>
+        </div>
+      </section>
+
+      <!-- 기록 -->
+      <section id="screen-records" class="screen" hidden aria-labelledby="recordsTitle">
+        <h2 id="recordsTitle">기록 서랍</h2>
+        <div class="tray">
+          <label for="interpretInput">이 실행에서 무엇을 주장할 수 있나 (해석)</label>
+          <textarea id="interpretInput" rows="3" maxlength="500" placeholder="예: F를 0.035에서 0.039로 올리자 같은 시간의 무늬 밀도가 달라졌다. 단, 실제 생물의 원인 증명은 아니다."></textarea>
+          <div class="btn-row">
+            <button id="saveRecordBtn" type="button">현재 실행 기록 저장</button>
+            <button id="exportBtn" type="button" class="ghost-btn">JSON 내보내기</button>
+            <label class="ghost-btn file-btn">JSON 가져오기<input id="importFile" type="file" accept="application/json" hidden /></label>
+          </div>
+        </div>
+        <ol id="recordList" class="record-list"></ol>
+      </section>
+    </main>
+
+    <footer class="bench-foot">
+      <p><strong>계산과 생물 해석은 분리됩니다.</strong> 이 지도의 무늬와 자연 무늬가 닮았다고 실제 생물의 원인을 증명한 것이 아닙니다. 계산 결과는 코드로만 만들고, 참고용 생성 이미지가 있다면 반드시 ‘생성한 비교 이미지’로 표시합니다.</p>
+    </footer>
+
+    <dialog id="changelogDialog" aria-labelledby="changelogTitle">
+      <h2 id="changelogTitle">업데이트 내역</h2>
+      <ol id="changelogList"></ol>
+      <button id="changelogClose" type="button" class="ghost-btn">닫기</button>
+    </dialog>
+
+    <dialog id="refDialog" aria-labelledby="refDetailCap">
+      <div id="refDetailSlot"></div>
+      <p id="refDetailCap"></p>
+      <button id="refClose" type="button" class="ghost-btn">닫기</button>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

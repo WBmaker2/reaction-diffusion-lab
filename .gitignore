@@ -1,0 +1,14 @@
+# 의존성·빌드 산출물
+node_modules/
+dist/
+
+# macOS
+.DS_Store
+
+# 로컬 환경 파일
+*.local
+
+# 작업 원본·중간 산출물 (앱에는 public/ref/*.webp 배포본만 들어간다)
+work/ref-source/
+work/backup-*/
+work/qa/

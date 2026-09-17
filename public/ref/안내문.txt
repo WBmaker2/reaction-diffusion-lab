@@ -1,0 +1,8 @@
+public/ref/ — 자연 무늬 참고 도감 12장 (ref-a1.webp … ref-d3.webp)
+
+- 역할: 수업 5단계(“같아 보임 vs 측정”)의 비교 재료. 계산 결과가 아니라 가상 생물 표면을 그린 참고 그림이다.
+- 앱 표시: 모든 카드에 “생성한 비교 이미지 — 실제 생물의 원인을 증명하지 않습니다.” 문구가 붙는다.
+- 제작: docs/image-guide-chatgpt.md §3 고정문 + §4 개별 문장을 그대로 쓴 프롬프트로 생성(2026-09-17, Codex 내장 imagegen). 원본 1024×1024 PNG는 work/ref-source/에 보존.
+- 배포본: 640×640 WebP q80 (카드당 150KB 이하 목표 충족).
+- 남은 확인: docs/image-guide-chatgpt.md §6 체크리스트(문자·워터마크·실존 종 특징 없음, 조명·구도 일관)는 사람이 눈으로 확인해야 한다. assets 기록은 work/education-webapp-redesign-assets.md.
+- 교체: 같은 파일명으로 바꿔 넣으면 코드 수정 없이 반영된다.
