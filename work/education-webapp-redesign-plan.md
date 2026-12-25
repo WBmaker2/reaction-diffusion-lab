@@ -3,7 +3,7 @@
 - 작성일: 2026-09-17
 - 대상: `/Volumes/ External Drive 256G/Dev2/codex/reaction-diffusion-lab`
 - 실행 모드: `full` (사용자가 plan-only/audit-only를 지정하지 않음)
-- 상위 Skill: `/Users/kimhongnyeon/.agents/skills/education-webapp-redesign/SKILL.md`
+- 상위 Skill: `~/.agents/skills/education-webapp-redesign/SKILL.md`
 
 ## 1. 우선순위 문서 (읽은 순서와 경로)
 
@@ -22,10 +22,10 @@
 
 | 역할 | 요청 이름 | 런타임 목록 | 읽은 `SKILL.md` | 판정 |
 |---|---|---|---|---|
-| 검수자 | `$impeccable` | 있음 | `/Users/kimhongnyeon/.codex/skills/impeccable/SKILL.md` (2026-09-17) | `runtime-loaded` |
-| 디자인 시스템 | `$ui-ux-pro-max` | 있음 | `/Users/kimhongnyeon/.codex/skills/ui-ux-pro-max/SKILL.md` (2026-09-17) | `runtime-loaded` → `runtime-cli` 실행 |
-| 기존 코드 구현자 | `$redesign-existing-projects` | 있음 | `/Users/kimhongnyeon/.codex/skills/redesign-existing-projects/SKILL.md` (2026-09-17) | `runtime-loaded` |
-| Asset Designer | `$imagegen` | 있음 | `/Users/kimhongnyeon/.codex/skills/.system/imagegen/SKILL.md` 경유 도구 `image_gen__imagegen` | `runtime-loaded` |
+| 검수자 | `$impeccable` | 있음 | `~/.codex/skills/impeccable/SKILL.md` (2026-09-17) | `runtime-loaded` |
+| 디자인 시스템 | `$ui-ux-pro-max` | 있음 | `~/.codex/skills/ui-ux-pro-max/SKILL.md` (2026-09-17) | `runtime-loaded` → `runtime-cli` 실행 |
+| 기존 코드 구현자 | `$redesign-existing-projects` | 있음 | `~/.codex/skills/redesign-existing-projects/SKILL.md` (2026-09-17) | `runtime-loaded` |
+| Asset Designer | `$imagegen` | 있음 | `~/.codex/skills/.system/imagegen/SKILL.md` 경유 도구 `image_gen__imagegen` | `runtime-loaded` |
 
 Stage 0 실행 결과: `work/education-webapp-redesign-stage0-report.md` — 4개 자원 모두 `available`, `runtimeRefreshRequired: no`, exit 0.
 

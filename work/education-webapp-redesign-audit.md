@@ -1,7 +1,7 @@
 # 초기 UI/UX 감사 — 무늬가 태어나는 실험실
 
 - 감사일: 2026-09-17
-- 검수자 역할: `$impeccable` (`runtime-loaded`, `/Users/kimhongnyeon/.codex/skills/impeccable/SKILL.md`)
+- 검수자 역할: `$impeccable` (`runtime-loaded`, `~/.codex/skills/impeccable/SKILL.md`)
 - 준비 단계: `node .../impeccable/scripts/context.mjs --target index.html` 실행 완료 → PRODUCT.md·DESIGN.md·surface brief 로드
 - 방법: 소스 정독 + 실브라우저 실측(Chromium via ego-browser, `vite dev` :5183). 스크린샷 `work/qa/01~04*.png`
 - 구현 착수: 이 감사 단계에서는 코드를 수정하지 않았다.
